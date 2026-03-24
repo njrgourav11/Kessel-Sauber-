@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Kessel Sauber — On-load Boiler Cleaning Systems India</title>
+<meta name="description" content="India's fastest emerging leader in Soot Blowers and On-load Boiler Cleaning. Steam & compressed air soot blowers, shower cleaning, spare parts and lifetime service."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --c-dark:#0d1117;
+  --c-dark2:#161b22;
+  --c-dark3:#1c2330;
+  --c-border:#21262d;
+  --c-steel:#30363d;
+  --c-orange:#e85d04;
+  --c-orange-lt:#f77f00;
+  --c-amber:#fca311;
+  --c-white:#f0f6fc;
+  --c-muted:#8b949e;
+  --c-text:#c9d1d9;
+  --c-text-dim:#6e7681;
+  --f-head:'Barlow Condensed',sans-serif;
+  --f-body:'Barlow',sans-serif;
+  --ease-expo:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--f-body);background:var(--c-dark);color:var(--c-text);overflow-x:hidden;line-height:1.6}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+input,textarea,select{font-family:inherit}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--c-dark)}
+::-webkit-scrollbar-thumb{background:var(--c-steel);border-radius:3px}
+
+.wrap{width:100%;max-width:1240px;margin:0 auto;padding:0 28px}
+
+/* TOPBAR */
+.topbar{background:var(--c-orange);padding:7px 0;font-size:.78rem;font-weight:600;letter-spacing:.04em;color:#fff}
+.topbar-inner{display:flex;justify-content:center;align-items:center;gap:32px;flex-wrap:wrap}
+.topbar a{color:#fff;opacity:.9}.topbar a:hover{opacity:1;text-decoration:underline}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:900;background:rgba(13,17,23,.88);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--c-border);transition:background .3s,box-shadow .3s}
+.nav.solid{background:var(--c-dark2);box-shadow:0 1px 0 var(--c-border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+.logo{display:flex;align-items:center;gap:11px;flex-shrink:0}
+.logo-mark{width:38px;height:38px;background:var(--c-orange);display:flex;align-items:center;justify-content:center;border-radius:6px;flex-shrink:0}
+.logo-mark svg{width:22px;height:22px;fill:#fff}
+.logo-text{line-height:1.1}
+.logo-name{font-family:var(--f-head);font-size:1.25rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c-white)}
+.logo-sub{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:var(--c-muted)}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-link,.nav-drop-btn{display:flex;align-items:center;gap:5px;padding:6px 13px;border-radius:6px;font-size:.875rem;font-weight:500;letter-spacing:.02em;color:var(--c-muted);transition:color .2s,background .2s;white-space:nowrap;cursor:pointer}
+.nav-link:hover,.nav-drop-btn:hover,.nav-link.act{color:var(--c-white);background:rgba(255,255,255,.06)}
+.chevron{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-top:-2px;transition:transform .2s;flex-shrink:0}
+.nav-item{position:relative}
+.nav-item:hover .chevron{transform:rotate(225deg);margin-top:2px}
+.dropdown{position:absolute;top:calc(100% + 10px);left:0;min-width:220px;background:var(--c-dark2);border:1px solid var(--c-border);border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5);padding:6px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,visibility .2s,transform .2s}
+.nav-item:hover .dropdown{opacity:1;visibility:visible;transform:translateY(0)}
+.dropdown a{display:block;padding:9px 14px;font-size:.85rem;color:var(--c-muted);border-radius:7px;transition:color .15s,background .15s}
+.dropdown a:hover{color:var(--c-white);background:rgba(255,255,255,.06)}
+.nav-cta{display:inline-flex;align-items:center;gap:7px;padding:9px 20px;border-radius:8px;background:var(--c-orange);color:#fff;font-size:.875rem;font-weight:600;letter-spacing:.03em;transition:background .2s,transform .15s,box-shadow .2s;flex-shrink:0}
+.nav-cta:hover{background:var(--c-orange-lt);transform:translateY(-1px);box-shadow:0 6px 20px rgba(232,93,4,.35)}
+.ham{display:none;flex-direction:column;gap:5px;padding:8px;border-radius:6px;transition:background .2s}
+.ham:hover{background:rgba(255,255,255,.07)}
+.ham span{display:block;width:22px;height:1.5px;background:var(--c-muted);border-radius:2px;transition:.25s}
+.mob-nav{display:none;flex-direction:column;position:fixed;inset:0;top:69px;background:var(--c-dark);z-index:800;padding:20px 24px 32px;overflow-y:auto}
+.mob-nav.open{display:flex}
+.mob-link{display:block;padding:14px 0;font-family:var(--f-head);font-size:1.2rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c-muted);border-bottom:1px solid var(--c-border);transition:color .2s}
+.mob-link:hover{color:var(--c-white)}
+.mob-cta{margin-top:20px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:8px;background:var(--c-orange);color:#fff;font-family:var(--f-head);font-size:1.05rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+
+/* HERO */
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://static.wixstatic.com/media/fb7f1b_cffed2e5b33644848b830295bb246071~mv2.jpg/v1/fill/w_1200,h_800,al_c,q_80/fb7f1b_cffed2e5b33644848b830295bb246071~mv2.jpg') center/cover no-repeat;transform:scale(1.06);animation:slowZoom 20s ease-in-out infinite alternate}
+@keyframes slowZoom{from{transform:scale(1.06)}to{transform:scale(1.13)}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(105deg,rgba(13,17,23,.94) 40%,rgba(13,17,23,.55) 72%,rgba(13,17,23,.2) 100%)}
+.hero-content{position:relative;z-index:2;padding:120px 0 100px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:100px;border:1px solid rgba(232,93,4,.4);background:rgba(232,93,4,.1);font-size:.75rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--c-orange-lt);margin-bottom:22px;animation:fadeUp .8s var(--ease-expo) both}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--c-orange);animation:ping 2s infinite}
+@keyframes ping{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.7);opacity:.4}}
+.hero-h1{font-family:var(--f-head);font-size:clamp(2.9rem,6.5vw,5.2rem);font-weight:800;line-height:1.02;letter-spacing:-.01em;color:var(--c-white);margin-bottom:22px;animation:fadeUp .8s .1s var(--ease-expo) both}
+.hero-h1 em{font-style:normal;color:var(--c-orange)}
+.hero-sub{font-size:1.0625rem;font-weight:400;line-height:1.7;color:rgba(201,209,217,.68);max-width:480px;margin-bottom:36px;animation:fadeUp .8s .2s var(--ease-expo) both}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .8s .3s var(--ease-expo) both}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:8px;background:var(--c-orange);color:#fff;font-family:var(--f-head);font-size:1rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,transform .15s,box-shadow .2s}
+.btn-primary:hover{background:var(--c-orange-lt);transform:translateY(-2px);box-shadow:0 8px 28px rgba(232,93,4,.4)}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:8px;background:rgba(255,255,255,.06);color:var(--c-white);border:1px solid rgba(255,255,255,.14);font-family:var(--f-head);font-size:1rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,border-color .2s}
+.btn-ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28)}
+.hero-stats{display:flex;gap:44px;flex-wrap:wrap;margin-top:60px;padding-top:42px;border-top:1px solid rgba(255,255,255,.08);animation:fadeUp .8s .4s var(--ease-expo) both}
+.stat-num{font-family:var(--f-head);font-size:2.5rem;font-weight:800;color:var(--c-white);line-height:1}
+.stat-num span{color:var(--c-orange)}
+.stat-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--c-text-dim);margin-top:5px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--c-text-dim);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;animation:fadeUp 1s .9s both}
+.scroll-wheel{width:22px;height:34px;border:1.5px solid rgba(255,255,255,.18);border-radius:11px;display:flex;justify-content:center;padding-top:6px}
+.scroll-wheel::after{content:'';width:3px;height:6px;background:var(--c-orange);border-radius:2px;animation:sdot 1.7s ease-in-out infinite}
+@keyframes sdot{0%{transform:translateY(0);opacity:1}100%{transform:translateY(10px);opacity:0}}
+
+/* PARTNER STRIP */
+.partner-strip{background:var(--c-dark2);border-top:1px solid var(--c-border);border-bottom:1px solid var(--c-border);padding:20px 0}
+.partner-inner{display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+.partner-label{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--c-text-dim);white-space:nowrap}
+.partner-divider{width:1px;height:30px;background:var(--c-border);flex-shrink:0}
+.partner-logo img{height:30px;width:auto;filter:brightness(0) invert(1);opacity:.55;transition:opacity .2s}
+.partner-logo img:hover{opacity:.9}
+.partner-tags{display:flex;gap:8px;flex-wrap:wrap}
+.partner-tag{padding:4px 12px;border-radius:100px;border:1px solid var(--c-border);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--c-text-dim)}
+
+/* LAYOUT */
+.section{padding:96px 0}
+.section-sm{padding:64px 0}
+.section-dark{background:var(--c-dark2)}
+.section-darker{background:var(--c-dark)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--c-orange);margin-bottom:14px}
+.eyebrow::before{content:'';width:28px;height:1.5px;background:var(--c-orange)}
+.h2{font-family:var(--f-head);font-size:clamp(2.1rem,4vw,3.2rem);font-weight:800;line-height:1.08;letter-spacing:-.01em;color:var(--c-white)}
+.h2 span{color:var(--c-orange)}
+.section-lead{font-size:1.0625rem;font-weight:400;line-height:1.7;color:var(--c-muted);max-width:540px;margin-top:14px}
+.section-head{margin-bottom:52px}
+
+/* SERVICES GRID */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1px;background:var(--c-border);border:1px solid var(--c-border);border-radius:14px;overflow:hidden}
+.svc-card{background:var(--c-dark2);padding:32px 28px;transition:background .25s;position:relative;overflow:hidden;cursor:default}
+.svc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--c-orange);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease-expo)}
+.svc-card:hover{background:var(--c-dark3)}.svc-card:hover::after{transform:scaleX(1)}
+.svc-img{width:100%;height:155px;object-fit:cover;border-radius:8px;margin-bottom:20px;filter:brightness(.82) saturate(1.1);transition:filter .35s}
+.svc-card:hover .svc-img{filter:brightness(.95) saturate(1.2)}
+.svc-title{font-family:var(--f-head);font-size:1.25rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--c-white);margin-bottom:9px}
+.svc-desc{font-size:.88rem;line-height:1.65;color:var(--c-muted)}
+.svc-link{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--c-orange);transition:gap .2s}
+.svc-card:hover .svc-link{gap:11px}
+.svc-link svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.about-img-wrap{position:relative}
+.about-main-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;filter:brightness(.88)}
+.about-badge{position:absolute;bottom:-18px;right:-18px;background:var(--c-orange);border-radius:10px;padding:18px 22px;box-shadow:0 12px 40px rgba(232,93,4,.4);text-align:center;min-width:130px}
+.about-badge-num{font-family:var(--f-head);font-size:2.4rem;font-weight:800;color:#fff;line-height:1}
+.about-badge-lbl{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8);margin-top:5px}
+.feat-list{display:flex;flex-direction:column;gap:12px;margin-top:30px}
+.feat{display:flex;align-items:flex-start;gap:14px;padding:15px 17px;border-radius:10px;background:rgba(255,255,255,.02);border:1px solid var(--c-border);transition:border-color .2s,background .2s}
+.feat:hover{border-color:rgba(232,93,4,.3);background:rgba(232,93,4,.04)}
+.feat-icon{width:34px;height:34px;border-radius:8px;flex-shrink:0;background:rgba(232,93,4,.14);display:flex;align-items:center;justify-content:center;margin-top:1px}
+.feat-icon svg{width:17px;height:17px;fill:var(--c-orange)}
+.feat-title{font-weight:600;font-size:.9375rem;color:var(--c-white);margin-bottom:2px}
+.feat-desc{font-size:.82rem;color:var(--c-muted);line-height:1.55}
+
+/* INDUSTRIES */
+.ind-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:52px}
+.ind-card{position:relative;overflow:hidden;border-radius:12px;background:var(--c-dark3);border:1px solid var(--c-border);padding:30px 20px;transition:border-color .25s,transform .25s;cursor:default}
+.ind-card:hover{border-color:rgba(232,93,4,.4);transform:translateY(-3px)}
+.ind-emoji{font-size:2.1rem;margin-bottom:14px;display:block}
+.ind-name{font-family:var(--f-head);font-size:1.05rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--c-white);margin-bottom:7px}
+.ind-desc{font-size:.8rem;line-height:1.6;color:var(--c-text-dim)}
+
+/* GALLERY */
+.gallery-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:210px 210px;gap:10px;margin-top:52px}
+.gallery-item{position:relative;overflow:hidden;border-radius:10px;background:var(--c-dark3);border:1px solid var(--c-border)}
+.gallery-item.big{grid-row:1/3}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease-expo),filter .3s;filter:brightness(.78)}
+.gallery-item:hover img{transform:scale(1.05);filter:brightness(.92)}
+.gallery-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,17,23,.75) 0%,transparent 55%);display:flex;align-items:flex-end;padding:14px}
+.gallery-label{font-family:var(--f-head);font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.play-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;background:rgba(232,93,4,.9);border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .25s,transform .25s}
+.gallery-item:hover .play-btn{opacity:1;transform:translate(-50%,-50%) scale(1.06)}
+.play-btn svg{width:16px;height:16px;fill:#fff;margin-left:3px}
+
+/* SUPPORT */
+.support-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--c-border);border:1px solid var(--c-border);border-radius:14px;overflow:hidden;margin-top:52px}
+.support-card{background:var(--c-dark2);padding:36px 32px;transition:background .2s}
+.support-card:hover{background:var(--c-dark3)}
+.support-chip{display:inline-block;padding:3px 10px;border-radius:4px;background:rgba(232,93,4,.1);font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c-orange);margin-bottom:13px}
+.support-title{font-family:var(--f-head);font-size:1.25rem;font-weight:700;color:var(--c-white);letter-spacing:.03em;margin-bottom:9px}
+.support-desc{font-size:.88rem;line-height:1.65;color:var(--c-muted)}
+
+/* PROCESS */
+.process-wrap{margin-top:60px}
+.process-line{display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.process-line::before{content:'';position:absolute;top:27px;left:calc(12.5% + 2px);right:calc(12.5% + 2px);height:1px;background:linear-gradient(90deg,var(--c-orange),rgba(232,93,4,.15))}
+.p-step{text-align:center;padding:0 14px}
+.p-num{width:54px;height:54px;border-radius:50%;background:var(--c-dark2);border:1.5px solid var(--c-orange);margin:0 auto 18px;display:flex;align-items:center;justify-content:center;font-family:var(--f-head);font-size:1.2rem;font-weight:800;color:var(--c-orange);position:relative;z-index:1;transition:background .25s,color .25s}
+.p-step:hover .p-num{background:var(--c-orange);color:#fff}
+.p-title{font-family:var(--f-head);font-size:1.05rem;font-weight:700;color:var(--c-white);margin-bottom:8px;letter-spacing:.03em}
+.p-desc{font-size:.84rem;line-height:1.6;color:var(--c-muted)}
+
+/* MV */
+.mv-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:48px}
+.mv-card{border-radius:12px;padding:42px 36px;border:1px solid var(--c-border);position:relative;overflow:hidden;transition:border-color .25s}
+.mv-card:hover{border-color:rgba(232,93,4,.35)}
+.mv-card.m{background:var(--c-dark3)}
+.mv-card.v{background:linear-gradient(135deg,rgba(232,93,4,.06) 0%,rgba(13,17,23,0) 70%)}
+.mv-ring{position:absolute;top:-60px;right:-60px;width:190px;height:190px;border-radius:50%;border:1px solid rgba(232,93,4,.09)}
+.mv-ring::after{content:'';position:absolute;inset:22px;border-radius:50%;border:1px solid rgba(232,93,4,.05)}
+.mv-eye{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c-orange);margin-bottom:11px}
+.mv-title{font-family:var(--f-head);font-size:1.7rem;font-weight:800;color:var(--c-white);margin-bottom:13px;letter-spacing:.02em}
+.mv-text{font-size:.94rem;line-height:1.75;color:var(--c-muted)}
+
+/* CTA */
+.cta-band{background:var(--c-orange);padding:72px 0;text-align:center;position:relative;overflow:hidden}
+.cta-band::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23fff' fill-opacity='.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E")}
+.cta-title{font-family:var(--f-head);font-size:clamp(1.9rem,4vw,3rem);font-weight:800;color:#fff;margin-bottom:14px;position:relative}
+.cta-sub{font-size:1.0625rem;color:rgba(255,255,255,.8);max-width:520px;margin:0 auto 32px;position:relative}
+.cta-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative}
+.btn-white{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:8px;background:#fff;color:var(--c-orange);font-family:var(--f-head);font-size:1rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;transition:transform .15s,box-shadow .2s}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.25)}
+.btn-outline-w{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:8px;background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.5);font-family:var(--f-head);font-size:1rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;transition:background .2s,border-color .2s}
+.btn-outline-w:hover{background:rgba(255,255,255,.1);border-color:#fff}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:start}
+.contact-info-title{font-family:var(--f-head);font-size:1.55rem;font-weight:800;color:var(--c-white);margin-bottom:26px;letter-spacing:.03em}
+.c-item{display:flex;align-items:flex-start;gap:15px;padding:16px 0;border-bottom:1px solid var(--c-border)}
+.c-item:last-child{border-bottom:none}
+.c-icon{width:38px;height:38px;border-radius:9px;background:rgba(232,93,4,.11);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.c-icon svg{width:17px;height:17px;fill:var(--c-orange)}
+.c-lbl{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c-text-dim);margin-bottom:4px}
+.c-val{font-size:.88rem;color:var(--c-muted);line-height:1.65}
+.c-val a{color:var(--c-orange-lt);transition:color .15s}.c-val a:hover{color:var(--c-amber)}
+.form-title{font-family:var(--f-head);font-size:1.55rem;font-weight:800;color:var(--c-white);margin-bottom:26px;letter-spacing:.03em}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--c-text-dim);margin-bottom:6px}
+.fg input,.fg select,.fg textarea{width:100%;padding:11px 15px;background:var(--c-dark3);border:1px solid var(--c-border);border-radius:8px;font-size:.9375rem;color:var(--c-white);outline:none;transition:border-color .2s,box-shadow .2s;appearance:none;-webkit-appearance:none}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--c-steel)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--c-orange);box-shadow:0 0 0 3px rgba(232,93,4,.12)}
+.fg textarea{height:124px;resize:vertical}
+.fg select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236e7681' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.fg select option{background:var(--c-dark2);color:var(--c-white)}
+.submit-btn{width:100%;padding:14px;border-radius:8px;background:var(--c-orange);color:#fff;font-family:var(--f-head);font-size:1.05rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;transition:background .2s,transform .15s,box-shadow .2s;display:flex;align-items:center;justify-content:center;gap:8px}
+.submit-btn:hover{background:var(--c-orange-lt);transform:translateY(-1px);box-shadow:0 6px 20px rgba(232,93,4,.35)}
+.form-success{display:none;margin-top:14px;padding:13px 17px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25);border-radius:8px;font-size:.88rem;color:#4ade80;font-weight:500}
+
+/* FOOTER */
+.footer{background:var(--c-dark2);border-top:1px solid var(--c-border);padding:64px 0 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;padding-bottom:48px;border-bottom:1px solid var(--c-border)}
+.ft-brand-desc{font-size:.86rem;line-height:1.7;color:var(--c-muted);margin-top:15px;max-width:265px}
+.ft-socials{display:flex;gap:8px;margin-top:20px}
+.ft-social{width:34px;height:34px;border-radius:7px;background:rgba(255,255,255,.04);border:1px solid var(--c-border);display:flex;align-items:center;justify-content:center;font-size:.73rem;font-weight:700;color:var(--c-muted);transition:background .2s,color .2s,border-color .2s}
+.ft-social:hover{background:var(--c-orange);color:#fff;border-color:var(--c-orange)}
+.ft-col-title{font-family:var(--f-head);font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--c-white);margin-bottom:16px}
+.ft-links{display:flex;flex-direction:column;gap:9px}
+.ft-links a{font-size:.86rem;color:var(--c-muted);transition:color .15s,padding-left .15s}
+.ft-links a:hover{color:var(--c-orange-lt);padding-left:4px}
+.ft-bottom{padding:17px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.76rem;color:var(--c-text-dim)}
+.ft-bottom a{color:var(--c-text-dim);transition:color .15s}.ft-bottom a:hover{color:var(--c-orange-lt)}
+
+/* SCROLL REVEAL */
+.sr{opacity:0;transform:translateY(28px);transition:opacity .65s var(--ease-expo),transform .65s var(--ease-expo)}
+.sr.d1{transition-delay:.08s}.sr.d2{transition-delay:.16s}.sr.d3{transition-delay:.24s}.sr.d4{transition-delay:.32s}
+.sr.vis{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.about-grid{gap:48px}.contact-grid{gap:40px}.ind-grid{grid-template-columns:repeat(3,1fr)}.footer-grid{grid-template-columns:1fr 1fr;gap:32px}}
+@media(max-width:900px){
+  .nav-links,.nav-cta{display:none}.ham{display:flex}
+  .about-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gallery-item.big{grid-row:auto}
+  .support-grid{grid-template-columns:1fr}
+  .process-line{grid-template-columns:1fr 1fr;row-gap:32px}
+  .process-line::before{display:none}
+  .mv-row{grid-template-columns:1fr}
+  .svc-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .section,.section-sm{padding:64px 0}
+  .hero-content{padding:90px 0 70px}
+  .hero-stats{gap:24px}
+  .ind-grid{grid-template-columns:1fr 1fr}
+  .svc-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .partner-inner{flex-direction:column;align-items:flex-start;gap:12px}
+  .partner-divider{display:none}
+}
+@media(max-width:420px){.ind-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <span>📞 <a href="tel:+919560555392">+91 95605 55392</a></span>
+    <span>✉ <a href="mailto:info@kesselsauber.com">info@kesselsauber.com</a></span>
+    <span>📍 ITL Twin Tower, Netaji Subhash Place, New Delhi – 110034</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <div class="nav-inner">
+      <a href="#home" class="logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 2a8 8 0 110 16A8 8 0 0112 4zm-1 2v5l4 2.5-.8 1.3L9 13.5V6h2z"/></svg>
+        </div>
+        <div class="logo-text">
+          <div class="logo-name">Kessel Sauber</div>
+          <div class="logo-sub">Boiler Cleaning Systems</div>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li class="nav-item">
+          <button class="nav-drop-btn">Industries <span class="chevron"></span></button>
+          <div class="dropdown">
+            <a href="#industries">Paper &amp; Pulp</a>
+            <a href="#industries">Biomass</a>
+            <a href="#industries">Waste of Energy</a>
+            <a href="#industries">Petrochemical</a>
+            <a href="#industries">Power Industry</a>
+          </div>
+        </li>
+        <li class="nav-item">
+          <button class="nav-drop-btn">Services <span class="chevron"></span></button>
+          <div class="dropdown">
+            <a href="#services">Soot Blower</a>
+            <a href="#services">Shower Cleaning</a>
+            <a href="#services">Compressed Air Soot Blower</a>
+            <a href="#services">Smart Water Canon</a>
+          </div>
+        </li>
+        <li><a href="#spare" class="nav-link">Spare Parts</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Get a Quote →</a>
+      <button class="ham" id="ham" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav" id="mobNav">
+  <a class="mob-link" href="#industries">Industries</a>
+  <a class="mob-link" href="#services">Services</a>
+  <a class="mob-link" href="#spare">Spare Parts</a>
+  <a class="mob-link" href="#about">About</a>
+  <a class="mob-link" href="#contact">Contact</a>
+  <a class="mob-cta" href="#contact">Get a Quote →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="wrap">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        India's Fastest Emerging Leader
+      </div>
+      <h1 class="hero-h1">
+        Think Soot Blower.<br>
+        Think <em>Kessel Sauber.</em>
+      </h1>
+      <p class="hero-sub">
+        Redefining clean technology — on-load boiler cleaning systems engineered for maximum efficiency and minimum downtime.
+      </p>
+      <div class="hero-actions">
+        <a href="#services" class="btn-primary">Explore Services →</a>
+        <a href="#contact" class="btn-ghost">Get in Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num" data-target="40"><span>+</span></div>
+          <div class="stat-label">Years Partner Expertise</div>
+        </div>
+        <div>
+          <div class="stat-num" data-target="1000"><span>+</span></div>
+          <div class="stat-label">Boiler Cleanings</div>
+        </div>
+        <div>
+          <div class="stat-num" data-target="5"></div>
+          <div class="stat-label">Industry Sectors</div>
+        </div>
+        <div>
+          <div class="stat-num" data-target="3"></div>
+          <div class="stat-label">Cleaning Technologies</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <div class="scroll-wheel"></div>
+    scroll
+  </div>
+</section>
+
+
+<!-- SERVICES -->
+<section class="section section-dark" id="services">
+  <div class="wrap">
+    <div class="section-head sr">
+      <div class="eyebrow">Our Solutions</div>
+      <h2 class="h2">Complete Boiler <span>Cleaning Systems</span></h2>
+      <p class="section-lead">From high-pressure steam to compressed air and precision water — every technology for on-load boiler cleaning, backed by Aerovit A/S innovation since 1992.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card sr">
+        <img class="svc-img" src="https://static.wixstatic.com/media/fb7f1b_26b0f4f045864c59b2f67a623d6953f1~mv2.jpg/v1/fill/w_497,h_253,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/long-retractable-soot-blower-of-boiler33.jpg" alt="Long retractable soot blower installed in boiler" loading="lazy"/>
+        <h3 class="svc-title">Soot Blower</h3>
+        <p class="svc-desc">On-load steam soot blowers — retractable and rotary lance types. Compatible with all existing systems. Full modernisation of legacy equipment with latest Aerovit technology.</p>
+        <a href="#contact" class="svc-link">Learn More <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="svc-card sr d1">
+        <img class="svc-img" src="https://static.wixstatic.com/media/fb7f1b_967fa80ead624c6693f0a1af649c6d0ff002.jpg/v1/fill/w_640,h_360,enc_auto/file.jpeg" alt="Compressed air soot blower blast operation" loading="lazy"/>
+        <h3 class="svc-title">Compressed Air Soot Blower</h3>
+        <p class="svc-desc">Aerovit's patented compressed air system with unique valve cooling and soundproofing — deployable in all areas, noise and temperature controlled.</p>
+        <a href="#contact" class="svc-link">Learn More <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="svc-card sr d2">
+        <img class="svc-img" src="https://static.wixstatic.com/media/fb7f1b_e7b66d5a8d05477695c090d09308c4f1f002.jpg/v1/fill/w_640,h_360,enc_auto/file.jpeg" alt="Shower cleaning system for boiler surfaces" loading="lazy"/>
+        <h3 class="svc-title">Shower Cleaning</h3>
+        <p class="svc-desc">Uniform water shower cleaning for enhanced heat-transfer surface efficiency. Ideal for biomass and waste-to-energy boilers with persistent fouling conditions.</p>
+        <a href="#contact" class="svc-link">Learn More <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="svc-card sr d3">
+        <img class="svc-img" src="https://static.wixstatic.com/media/fb7f1b_ada97212bab6447984c024b05eb325d1f002.jpg/v1/fill/w_640,h_360,enc_auto/file.jpeg" alt="Smart water canon for targeted boiler cleaning" loading="lazy"/>
+        <h3 class="svc-title">Smart Water Canon</h3>
+        <p class="svc-desc">Precision-guided water cannon targeting stubborn soot deposits in hard-to-reach zones — fully automated with programmable cleaning cycles.</p>
+        <a href="#contact" class="svc-link">Learn More <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section section-darker" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-img-wrap sr">
+        <img class="about-main-img" src="https://static.wixstatic.com/media/fb7f1b_cffed2e5b33644848b830295bb246071~mv2.jpg/v1/fill/w_596,h_397,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/fb7f1b_cffed2e5b33644848b830295bb246071~mv2.jpg" alt="Industrial soot blower lance inside a boiler" loading="lazy"/>
+        <div class="about-badge">
+          <div class="about-badge-num">40+</div>
+          <div class="about-badge-lbl">Years Expertise</div>
+        </div>
+      </div>
+      <div class="sr d1">
+        <div class="eyebrow">Who We Are</div>
+        <h2 class="h2">At the Customer,<br><span>For the Customer</span></h2>
+        <p class="section-lead">India's fastest emerging leader in On-load Boiler Cleaning Systems — going beyond new equipment supply to deliver spares, services and modernisation for all manufacturers' systems.</p>
+        <p style="font-size:.9rem;line-height:1.75;color:var(--c-muted);margin-top:14px">Proudly partnered with <strong style="color:var(--c-orange-lt)">Aerovit A/S</strong> (Denmark, est. 1981) — pioneers of soot fouling removal with thousands of boiler cleanings worldwide and innovative cooling &amp; soundproofing technology since 1992.</p>
+        <div class="feat-list">
+          <div class="feat">
+            <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 2l2.09 6.26L21 9.27l-5 4.87 1.18 6.88L12 17.77l-5.18 3.25L8 14.14 3 9.27l6.91-1.01z"/></svg></div>
+            <div><div class="feat-title">German Design &amp; Reliability</div><div class="feat-desc">Aerovit-engineered systems built to German manufacturing precision standards</div></div>
+          </div>
+          <div class="feat">
+            <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-1 14l-4-4 1.4-1.4L11 13.2l6.6-6.6L19 8l-8 8z"/></svg></div>
+            <div><div class="feat-title">Short &amp; Economical Delivery</div><div class="feat-desc">Fast lead times on parts and systems — minimising expensive plant downtime</div></div>
+          </div>
+          <div class="feat">
+            <div class="feat-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+            <div><div class="feat-title">Global Market Position</div><div class="feat-desc">Trusted across 5 major industrial sectors in markets worldwide</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="section section-dark" id="industries">
+  <div class="wrap">
+    <div class="section-head sr">
+      <div class="eyebrow">Industries We Serve</div>
+      <h2 class="h2">Built for <span>Heavy Industry</span></h2>
+      <p class="section-lead">Deployed across the most demanding industrial environments — from paper mill recovery boilers to waste-to-energy plants.</p>
+    </div>
+    <div class="ind-grid">
+      <div class="ind-card sr"><span class="ind-emoji">🏭</span><div class="ind-name">Paper &amp; Pulp</div><div class="ind-desc">Recovery boilers, power boilers and chemical recovery systems for paper mills.</div></div>
+      <div class="ind-card sr d1"><span class="ind-emoji">🌿</span><div class="ind-name">Biomass</div><div class="ind-desc">High-fouling biomass-fired boilers with challenging ash compositions.</div></div>
+      <div class="ind-card sr d2"><span class="ind-emoji">♻️</span><div class="ind-name">Waste of Energy</div><div class="ind-desc">Waste-to-energy plants requiring robust continuous on-load cleaning.</div></div>
+      <div class="ind-card sr d3"><span class="ind-emoji">⚗️</span><div class="ind-name">Petrochemical</div><div class="ind-desc">Process heaters, reformers, and furnace applications in refining.</div></div>
+      <div class="ind-card sr d4"><span class="ind-emoji">⚡</span><div class="ind-name">Power Industry</div><div class="ind-desc">Coal-fired and combined-cycle power plant boiler efficiency solutions.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section section-darker">
+  <div class="wrap">
+    <div class="section-head sr">
+      <div class="eyebrow">Soot Blower in Action</div>
+      <h2 class="h2">See the <span>Technology Work</span></h2>
+      <p class="section-lead">Real-world deployments of Kessel Sauber and Aerovit cleaning systems across industrial boiler installations globally.</p>
+    </div>
+    <div class="gallery-grid sr">
+      <div class="gallery-item big">
+        <img src="https://static.wixstatic.com/media/fb7f1b_26b0f4f045864c59b2f67a623d6953f1~mv2.jpg/v1/fill/w_497,h_253,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/long-retractable-soot-blower-of-boiler33.jpg" alt="Long retractable soot blower" loading="lazy"/>
+        <div class="gallery-overlay"><span class="gallery-label">Long Retractable Soot Blower</span></div>
+        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://static.wixstatic.com/media/fb7f1b_967fa80ead624c6693f0a1af649c6d0ff002.jpg/v1/fill/w_640,h_360,enc_auto/file.jpeg" alt="Compressed Air Blast" loading="lazy"/>
+        <div class="gallery-overlay"><span class="gallery-label">Compressed Air Blast</span></div>
+        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://static.wixstatic.com/media/fb7f1b_ada97212bab6447984c024b05eb325d1f002.jpg/v1/fill/w_640,h_360,enc_auto/file.jpeg" alt="Compressed Air Blower 1" loading="lazy"/>
+        <div class="gallery-overlay"><span class="gallery-label">Air Blower Operation #1</span></div>
+        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://static.wixstatic.com/media/fb7f1b_658595e99e234230968c2992813d9b2af002.jpg/v1/fill/w_640,h_360,enc_auto/file.jpeg" alt="Compressed Air Blower 2" loading="lazy"/>
+        <div class="gallery-overlay"><span class="gallery-label">Air Blower Operation #2</span></div>
+        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://static.wixstatic.com/media/fb7f1b_e7b66d5a8d05477695c090d09308c4f1f002.jpg/v1/fill/w_640,h_360,enc_auto/file.jpeg" alt="Shower Cleaning in Operation" loading="lazy"/>
+        <div class="gallery-overlay"><span class="gallery-label">Shower Cleaning System</span></div>
+        <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPARE PARTS & SUPPORT -->
+<section class="section section-dark" id="spare">
+  <div class="wrap">
+    <div class="section-head sr">
+      <div class="eyebrow">Our Services</div>
+      <h2 class="h2">Always There <span>For You</span></h2>
+      <p class="section-lead">We stand by your side — individually tailored services carried out professionally by our in-house team across your product's entire lifecycle.</p>
+    </div>
+    <div class="support-grid">
+      <div class="support-card sr">
+        <span class="support-chip">Quick Delivery · Worldwide Exchange</span>
+        <h3 class="support-title">Spare Parts Management</h3>
+        <p class="support-desc">Customised spare part packages and an extensive depot guarantee high, long-term parts availability. Rapid identification, quick delivery, and worldwide exchange keeps your plant running.</p>
+      </div>
+      <div class="support-card sr d1">
+        <span class="support-chip">Service Contracts · Always &amp; Everywhere</span>
+        <h3 class="support-title">On-The-Spot Service</h3>
+        <p class="support-desc">Experienced experts attend your site for start-up, maintenance, and repairs — efficiently and reliably. Continuous specialist care prevents long downtimes and costly failures.</p>
+      </div>
+      <div class="support-card sr d2">
+        <span class="support-chip">Know-How Transfer · Face to Face</span>
+        <h3 class="support-title">Consulting Services</h3>
+        <p class="support-desc">Comprehensive training and on-site consultations increase your staff's potential. Our field experts transmit the knowledge on soot blower selection and application — keeping you up to date.</p>
+      </div>
+      <div class="support-card sr d3">
+        <span class="support-chip">Service on Request</span>
+        <h3 class="support-title">Service Request &amp; Complaints</h3>
+        <p class="support-desc">Our process-optimised complaints system finds quick, custom-fit solutions. We never leave you alone — submit a service request for a rapid, prioritised response from our team.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section section-darker">
+  <div class="wrap">
+    <div style="text-align:center;max-width:520px;margin:0 auto" class="sr">
+      <div class="eyebrow">How We Work</div>
+      <h2 class="h2">Our <span>Process</span></h2>
+      <p class="section-lead" style="max-width:none;margin-top:12px">From first site visit to lifetime support — every step built around your plant's unique needs.</p>
+    </div>
+    <div class="process-wrap">
+      <div class="process-line sr">
+        <div class="p-step">
+          <div class="p-num">01</div>
+          <h3 class="p-title">Site Assessment</h3>
+          <p class="p-desc">Our engineers analyse your boiler type, fouling patterns, and operating conditions on-site.</p>
+        </div>
+        <div class="p-step">
+          <div class="p-num">02</div>
+          <h3 class="p-title">Solution Design</h3>
+          <p class="p-desc">Tailored soot blowing system design — steam, compressed air, shower clean, or combined.</p>
+        </div>
+        <div class="p-step">
+          <div class="p-num">03</div>
+          <h3 class="p-title">Install &amp; Commission</h3>
+          <p class="p-desc">On-site installation, start-up, and full team training by certified Kessel Sauber specialists.</p>
+        </div>
+        <div class="p-step">
+          <div class="p-num">04</div>
+          <h3 class="p-title">Lifetime Support</h3>
+          <p class="p-desc">Spare parts, service contracts, and continuous performance optimisation for the full lifecycle.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION & VISION -->
+<section class="section-sm section-dark">
+  <div class="wrap">
+    <div class="sr" style="text-align:center;max-width:460px;margin:0 auto">
+      <div class="eyebrow">Our Purpose</div>
+      <h2 class="h2">Mission &amp; <span>Vision</span></h2>
+    </div>
+    <div class="mv-row sr">
+      <div class="mv-card m">
+        <div class="mv-ring"></div>
+        <div class="mv-eye">Mission</div>
+        <div class="mv-title">Cost-Effective Quality</div>
+        <p class="mv-text">Our mission is to provide cost-effective products with reliable quality, quick lead-time, and good after-sale service to our customers — every time, without compromise.</p>
+      </div>
+      <div class="mv-card v">
+        <div class="mv-ring"></div>
+        <div class="mv-eye">Vision</div>
+        <div class="mv-title">Exceed Expectations</div>
+        <p class="mv-text">To exceed our customers' expectations in quality, delivery, and cost through continuous improvement and customer interaction — building long-lasting plant partnerships.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div class="wrap">
+    <h2 class="cta-title">Ready to Optimise Your Boiler Performance?</h2>
+    <p class="cta-sub">Talk to our engineering team for a free site assessment and a cleaning solution tailored to your exact plant requirements.</p>
+    <div class="cta-btns">
+      <a href="#contact" class="btn-white">Contact Our Team →</a>
+      <a href="tel:+919560555392" class="btn-outline-w">📞 +91 95605 55392</a>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="section section-darker" id="contact">
+  <div class="wrap">
+    <div class="section-head sr">
+      <div class="eyebrow">Get in Touch</div>
+      <h2 class="h2">Let's Work <span>Together</span></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="sr">
+        <h3 class="contact-info-title">Contact Information</h3>
+        <div class="c-item">
+          <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.45 15.45 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.58a1 1 0 01-.25 1.01l-2.2 2.2z"/></svg></div>
+          <div><div class="c-lbl">Phone</div><div class="c-val"><a href="tel:+919560555392">+91 95605 55392</a></div></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+          <div><div class="c-lbl">Email</div><div class="c-val">
+            Sales: <a href="mailto:info@kesselsauber.com">info@kesselsauber.com</a><br>
+            Technical: <a href="mailto:engineering01@kesselsauber.com">engineering01@kesselsauber.com</a><br>
+            Vendor: <a href="mailto:purchase01@kesselsauber.com">purchase01@kesselsauber.com</a>
+          </div></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+          <div><div class="c-lbl">Address</div><div class="c-val">5th Floor, Unit 500, ITL Twin Tower,<br>Netaji Subhash Place, Plot B9,<br>New Delhi – 110034</div></div>
+        </div>
+        <div class="c-item">
+          <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.88.18-1.34C18 2.54 15.86.62 13.27.06c-2.41-.54-4.89.63-5.96 2.84L6 5H4C2.34 5 1 6.34 1 8v12c0 1.66 1.34 3 3 3h16c1.66 0 3-1.34 3-3V9c0-1.66-1.34-3-3-3zm-8 11c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg></div>
+          <div><div class="c-lbl">Careers</div><div class="c-val">We're always looking for talented engineers.<br><a href="mailto:info@kesselsauber.com">Send your resume →</a></div></div>
+        </div>
+      </div>
+      <div class="sr d1">
+        <h3 class="form-title">Send a Message</h3>
+        <form id="cForm" novalidate>
+          <div class="form-row">
+            <div class="fg"><label for="fn">First Name *</label><input id="fn" type="text" placeholder="John" required/></div>
+            <div class="fg"><label for="ln">Last Name</label><input id="ln" type="text" placeholder="Smith"/></div>
+          </div>
+          <div class="fg"><label for="em">Email *</label><input id="em" type="email" placeholder="john@yourplant.com" required/></div>
+          <div class="fg"><label for="co">Company / Plant</label><input id="co" type="text" placeholder="Your plant name"/></div>
+          <div class="fg"><label for="en">Enquiry Type</label>
+            <select id="en">
+              <option value="">Select enquiry type…</option>
+              <option>Soot Blower — New System</option>
+              <option>Shower Cleaning System</option>
+              <option>Compressed Air Soot Blower</option>
+              <option>Smart Water Canon</option>
+              <option>Spare Parts</option>
+              <option>Service / Maintenance Contract</option>
+              <option>Technical Consultation</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="fg"><label for="msg">Message *</label><textarea id="msg" placeholder="Describe your boiler type, current challenges, or requirements…" required></textarea></div>
+          <button type="submit" class="submit-btn" id="submitBtn">
+            Send Message
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+          <div class="form-success" id="fs">✓ Thank you — we'll be in touch shortly!</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="#home" class="logo">
+          <div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2zm0 2a8 8 0 110 16A8 8 0 0112 4zm-1 2v5l4 2.5-.8 1.3L9 13.5V6h2z"/></svg></div>
+          <div class="logo-text">
+            <div class="logo-name">Kessel Sauber</div>
+            <div class="logo-sub">Boiler Cleaning Systems</div>
+          </div>
+        </a>
+        <p class="ft-brand-desc">India's fastest emerging leader in On-load Boiler Cleaning Systems. Partnered with Aerovit A/S for world-class soot blowing technology.</p>
+        <div class="ft-socials">
+          <a href="#" class="ft-social" aria-label="LinkedIn">in</a>
+          <a href="#" class="ft-social" aria-label="Twitter">𝕏</a>
+          <a href="#" class="ft-social" aria-label="Facebook">f</a>
+          <a href="#" class="ft-social" aria-label="YouTube">▶</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="ft-col-title">Services</h4>
+        <div class="ft-links">
+          <a href="#services">Soot Blower</a>
+          <a href="#services">Shower Cleaning</a>
+          <a href="#services">Compressed Air Soot Blower</a>
+          <a href="#services">Smart Water Canon</a>
+          <a href="#spare">Spare Parts</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="ft-col-title">Industries</h4>
+        <div class="ft-links">
+          <a href="#industries">Paper &amp; Pulp</a>
+          <a href="#industries">Biomass</a>
+          <a href="#industries">Waste of Energy</a>
+          <a href="#industries">Petrochemical</a>
+          <a href="#industries">Power Industry</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="ft-col-title">Company</h4>
+        <div class="ft-links">
+          <a href="#about">About Us</a>
+          <a href="#about">Mission &amp; Vision</a>
+          <a href="#contact">Careers</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <h4 class="ft-col-title" style="margin-top:24px">Contact</h4>
+        <div style="font-size:.83rem;line-height:1.9;color:var(--c-text-dim)">
+          <a href="tel:+919560555392" style="color:var(--c-text-dim)" onmouseover="this.style.color='#f77f00'" onmouseout="this.style.color='var(--c-text-dim)'">+91 95605 55392</a><br>
+          <a href="mailto:info@kesselsauber.com" style="color:var(--c-text-dim)" onmouseover="this.style.color='#f77f00'" onmouseout="this.style.color='var(--c-text-dim)'">info@kesselsauber.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span>© 2026 Kessel Sauber. All rights reserved. Website by <a href="https://www.gourav.bio">Gourav</a></span>
+      <span>5th Floor, ITL Twin Tower, Netaji Subhash Place, New Delhi – 110034</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// NAV SCROLL
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
+
+// MOBILE MENU
+const ham=document.getElementById('ham'),mob=document.getElementById('mobNav');
+let mopen=false;
+ham.addEventListener('click',()=>{
+  mopen=!mopen;mob.classList.toggle('open',mopen);
+  const s=ham.querySelectorAll('span');
+  mopen?(s[0].style.transform='translateY(6.5px) rotate(45deg)',s[1].style.opacity='0',s[1].style.transform='scaleX(0)',s[2].style.transform='translateY(-6.5px) rotate(-45deg)'):s.forEach(x=>{x.style.transform='';x.style.opacity='';});
+});
+mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  mopen=false;mob.classList.remove('open');
+  ham.querySelectorAll('span').forEach(x=>{x.style.transform='';x.style.opacity='';});
+}));
+
+// SCROLL REVEAL
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target);}}),{threshold:.1,rootMargin:'0px 0px -35px 0px'});
+document.querySelectorAll('.sr').forEach(el=>io.observe(el));
+
+// COUNTER ANIMATION
+function doCount(){
+  document.querySelectorAll('.stat-num[data-target]').forEach(el=>{
+    const t=parseInt(el.dataset.target);
+    const suffix=el.querySelector('span')?el.querySelector('span').outerHTML:'';
+    let c=0,step=t/52;
+    const id=setInterval(()=>{
+      c=Math.min(c+step,t);
+      el.innerHTML=Math.round(c)+suffix;
+      if(c>=t)clearInterval(id);
+    },28);
+  });
+}
+const cio=new IntersectionObserver(es=>{if(es[0].isIntersecting){doCount();cio.disconnect();}},{threshold:.5});
+const hs=document.querySelector('.hero-stats');
+if(hs)cio.observe(hs);
+
+// ACTIVE NAV
+const sections=document.querySelectorAll('section[id]');
+const nls=document.querySelectorAll('.nav-link');
+new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)nls.forEach(l=>l.classList.toggle('act',l.getAttribute('href')==='#'+e.target.id));
+}),{threshold:.4}).observe&&sections.forEach(s=>new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting)nls.forEach(l=>l.classList.toggle('act',l.getAttribute('href')==='#'+e.target.id));
+}),{threshold:.4}).observe(s));
+
+// FORM
+const form=document.getElementById('cForm'),fs=document.getElementById('fs'),sb=document.getElementById('submitBtn');
+form.addEventListener('submit',e=>{
+  e.preventDefault();let ok=true;
+  form.querySelectorAll('[required]').forEach(f=>{f.style.borderColor='';if(!f.value.trim()){f.style.borderColor='var(--c-orange)';ok=false;}});
+  if(!ok)return;
+  sb.textContent='Sending…';sb.style.opacity='.7';
+  setTimeout(()=>{
+    sb.innerHTML='✓ Message Sent!';sb.style.opacity='1';sb.style.background='#2d6a4f';
+    fs.style.display='block';form.reset();
+    setTimeout(()=>{sb.innerHTML='Send Message <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';sb.style.background='';fs.style.display='none';},4500);
+  },900);
+});
+form.querySelectorAll('input,textarea').forEach(f=>f.addEventListener('input',()=>f.style.borderColor=''));
+</script>
+</body>
+</html>
